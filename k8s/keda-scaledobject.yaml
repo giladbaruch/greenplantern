@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: gp-kafka-data-plane
+spec:
+  scaleTargetRef:
+    kind: StatefulSet
+    name: gp-kafka-data-plane
+  pollingInterval: 15
+  cooldownPeriod: 60
+  minReplicaCount: 2
+  maxReplicaCount: 20
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9092
+        consumerGroup: gp-open-source-sink
+        lagThreshold: "1000"
+        topic: important-topic
